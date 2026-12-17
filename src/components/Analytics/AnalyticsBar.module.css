@@ -1,0 +1,156 @@
+.bar {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+  height: 100%;
+}
+
+.tabRow {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+
+.tabRow::-webkit-scrollbar { height: 2px; }
+.tabRow::-webkit-scrollbar-thumb { background: var(--border2); }
+
+.tab {
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+  margin-bottom: -1px;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tab:hover  { color: var(--text); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* metric pill — right side of tab row */
+.metricPill {
+  margin-left: auto;
+  padding: 4px 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--border);
+}
+
+.metricPillIcon  { font-size: 0.85rem; }
+.metricPillLabel { font-size: 0.72rem; color: var(--text); font-weight: 500; }
+
+.metricPillAvg {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+.metricPillLimit {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+/* chart area */
+.content {
+  flex: 1;
+  overflow: hidden;
+  padding: 8px 8px 4px;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* tooltip */
+.tooltip {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-family: var(--font-sans);
+}
+
+.tooltipLabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.tooltipVal {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* table */
+.tableWrap {
+  height: 100%;
+  overflow-y: auto;
+}
+
+.tableWrap::-webkit-scrollbar { width: 4px; }
+.tableWrap::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.table th {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover td      { background: var(--surface2); }
+
+.idx          { color: var(--muted); font-family: var(--font-mono); font-size: 0.68rem; }
+.mono         { font-family: var(--font-mono); font-weight: 600; }
+.districtCell { color: var(--muted); font-size: 0.72rem; }
+
+.riskBadge {
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.allSafe {
+  padding: 24px;
+  text-align: center;
+  color: var(--safe);
+  font-size: 0.82rem;
+}

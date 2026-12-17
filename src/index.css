@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:          #0f0d0b;
+  --surface:     #1a1714;
+  --surface2:    #221f1b;
+  --border:      #2e2a25;
+  --border2:     #3d3830;
+  --safe:        #4ade80;
+  --acidic:      #f43f5e;
+  --alkaline:    #60a5fa;
+  --text:        #f0ebe4;
+  --muted:       #7d7168;
+  --accent:      #f97316;
+  --accent2:     #fb923c;
+  --r:           8px;
+  --font-sans:    'Plus Jakarta Sans', sans-serif;
+  --font-mono:    'Fira Code', monospace;
+  --font-display: 'Fraunces', serif;
+}
+
+[data-theme="light"] {
+  --bg:       #faf7f4;
+  --surface:  #ffffff;
+  --surface2: #f5f0eb;
+  --border:   #e8e0d8;
+  --border2:  #d4c9bc;
+  --text:     #1c1712;
+  --muted:    #9c8f84;
+  --accent:   #ea6c10;
+  --accent2:  #f97316;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;        /* was 14px */
+  -webkit-font-smoothing: antialiased;
+}
+
+button { cursor: pointer; font-family: var(--font-sans); }
+select { font-family: var(--font-sans); }
+input  { font-family: var(--font-sans); }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }

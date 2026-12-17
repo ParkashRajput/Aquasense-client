@@ -1,0 +1,140 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.desktopBody {
+  display: grid;
+  grid-template-columns: 260px 1fr 300px;
+  flex: 1;
+  height: calc(100dvh - 56px);
+  overflow: hidden;
+}
+
+.desktopCenter {
+  display: grid;
+  grid-template-rows: 38px 1fr 200px;
+  overflow: hidden;
+  min-width: 0;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.desktopAnalytics {
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+  min-height: 0;
+}
+
+.mobileBody { display: none; }
+
+@media (max-width: 768px) {
+  .desktopBody { display: none; }
+
+  .mobileBody {
+    display: block;
+    flex: 1;
+    height: calc(100dvh - 56px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mobileMap {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .bottomNav {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    display: flex;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    z-index: 200;
+  }
+
+  .navBtn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    transition: color 0.15s;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .navBtn:active { background: var(--surface2); }
+  .navBtnActive  { color: var(--accent) !important; }
+
+  .navIcon  { font-size: 1.1rem; line-height: 1; }
+  .navLabel {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .sheetOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(3px);
+    z-index: 399;
+  }
+
+  .sheet {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 400;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-radius: 18px 18px 0 0;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    max-height: 82dvh;
+    box-shadow: 0 -8px 40px rgba(0,0,0,0.5);
+  }
+
+  .sheetOpen      { transform: translateY(0); }
+  .sheetAnalytics { max-height: 65dvh; }
+  .sheetStation   { max-height: 78dvh; }
+
+  .sheetHandle {
+    width: 100%;
+    padding: 12px 0 8px;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .sheetHandle::after {
+    content: '';
+    width: 40px; height: 4px;
+    background: var(--border2);
+    border-radius: 2px;
+  }
+
+  .sheetContent {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  .sheetContent::-webkit-scrollbar { display: none; }
+}

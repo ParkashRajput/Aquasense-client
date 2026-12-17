@@ -1,0 +1,383 @@
+.wrap {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.map { height: 100%; width: 100%; }
+
+.overlay {
+  position: absolute;
+  top: 12px; left: 12px;
+  z-index: 1000;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  background: rgba(15,13,11,0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 6px 12px;
+  color: var(--muted);
+  display: flex;
+  gap: 12px;
+  pointer-events: none;
+}
+
+[data-theme="light"] .overlay {
+  background: rgba(255,255,255,0.92);
+}
+
+.loading { color: var(--accent); animation: blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* layer controls - top right */
+.layerControls {
+  position: absolute;
+  top: 12px; right: 48px;
+  z-index: 1000;
+  display: flex;
+  gap: 6px;
+}
+
+.layerBtn {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: rgba(15,13,11,0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  transition: all 0.15s;
+}
+
+[data-theme="light"] .layerBtn {
+  background: rgba(255,255,255,0.92);
+}
+
+.layerBtn:hover { color: var(--text); border-color: var(--border2); }
+.layerActive    { color: var(--accent) !important; border-color: var(--accent) !important; background: rgba(249,115,22,0.1) !important; }
+
+/* basemap row - bottom left */
+.basemapRow {
+  position: absolute;
+  bottom: 32px; left: 12px;
+  z-index: 1000;
+  display: flex;
+  gap: 5px;
+}
+
+.mapBtn {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: rgba(15,13,11,0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  transition: all 0.15s;
+}
+
+[data-theme="light"] .mapBtn {
+  background: rgba(255,255,255,0.92);
+}
+
+.mapBtn:hover    { color: var(--text); }
+.mapBtnActive    { color: var(--accent) !important; border-color: var(--accent) !important; }
+
+/* export row - bottom right */
+.exportRow {
+  position: absolute;
+  bottom: 32px; right: 12px;
+  z-index: 1000;
+  display: flex;
+  gap: 5px;
+}
+
+.exportBtn {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: rgba(15,13,11,0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  transition: all 0.15s;
+}
+
+[data-theme="light"] .exportBtn {
+  background: rgba(255,255,255,0.92);
+}
+
+.exportBtn:hover { color: var(--accent); border-color: var(--accent); }
+
+/* tooltip */
+:global(.leaflet-tooltip) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.tooltip {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  min-width: 130px;
+}
+
+.tooltipName { font-weight: 600; font-size: 0.82rem; color: var(--text); margin-bottom: 3px; }
+.tooltipPh   { font-family: var(--font-mono); font-size: 0.88rem; font-weight: 600; }
+.tooltipCat  { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+.villageTooltip {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 0.85rem;      /* was 0.75rem */
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.tooltipName { font-weight: 600; font-size: 0.9rem; color: var(--text); margin-bottom: 3px; }
+.tooltipPh   { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 600; }
+.tooltipCat  { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+/* leaflet controls */
+:global(.leaflet-control-zoom a) {
+  background: var(--surface2) !important;
+  color: var(--text) !important;
+  border-color: var(--border2) !important;
+}
+
+:global(.leaflet-control-zoom a:hover) {
+  background: var(--border) !important;
+}
+
+:global(.marker-cluster)     { background: transparent !important; }
+:global(.marker-cluster div) { background: transparent !important; }
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  .layerControls { top: auto; bottom: 72px; right: 12px; flex-direction: column; }
+  .basemapRow    { bottom: 12px; }
+  .exportRow     { display: none; }
+}
+:global(.leaflet-tooltip) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+@media (max-width: 768px) {
+  .layerControls {
+    top: auto;
+    bottom: 70px;
+    right: 10px;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .basemapRow {
+    bottom: 10px;
+    left: 10px;
+    gap: 4px;
+  }
+
+  .mapBtn {
+    font-size: 0.55rem;
+    padding: 4px 8px;
+  }
+
+  .exportRow { display: none; }
+
+  .overlay {
+    top: 8px;
+    left: 8px;
+    font-size: 0.6rem;
+    padding: 4px 10px;
+  }
+}
+
+/* ADD THESE to the bottom of your existing MapView.module.css */
+
+@media (max-width: 768px) {
+  .wrap {
+    height: 100%;
+    width: 100%;
+    touch-action: pan-x pan-y; /* allow map panning on touch */
+  }
+
+  .layerControls {
+    top: auto;
+    bottom: 68px;
+    right: 10px;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .basemapRow {
+    bottom: 68px;
+    left: 10px;
+    gap: 4px;
+    flex-wrap: wrap;
+    max-width: 160px;
+  }
+
+  .mapBtn {
+    font-size: 0.55rem;
+    padding: 5px 8px;
+  }
+
+  .layerBtn {
+    font-size: 0.55rem;
+    padding: 5px 8px;
+  }
+
+  .exportRow { display: none; }
+
+  .overlay {
+    top: 8px;
+    left: 8px;
+    font-size: 0.62rem;
+    padding: 5px 10px;
+  }
+}
+
+.districtPill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(249,115,22,0.15);
+  border: 1px solid rgba(249,115,22,0.4);
+  color: var(--accent);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+}
+
+.districtPill button {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 0.7rem;
+  padding: 0;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.legend {
+  position: absolute;
+  bottom: 100px;
+  right: 12px;
+  z-index: 1000;
+  background: rgba(15,13,11,0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-width: 160px;
+}
+
+[data-theme="light"] .legend {
+  background: rgba(255,255,255,0.95);
+}
+
+.legendTitle {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 7px;
+  letter-spacing: 0.04em;
+}
+
+.legendBar {
+  height: 8px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.legendLabels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.legendRisks {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.legendRisk {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.legendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.districtTooltip {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  line-height: 1.6;
+  min-width: 150px;
+}
+
+.tooltipDistrict {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.tooltipVal {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 2px 0;
+}
+
+.tooltipLimit {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
+.tooltipRisk {
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+@media (max-width: 768px) {
+  .legend { bottom: 70px; right: 8px; min-width: 130px; }
+  .layerControls { top: auto; bottom: 130px; right: 10px; flex-direction: column; gap: 4px; }
+  .basemapRow { bottom: 70px; left: 10px; }
+  .exportRow  { display: none; }
+}
