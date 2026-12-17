@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback, useState } from "react";
+import { useEffect, useRef, useCallback } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
@@ -464,7 +464,7 @@ useEffect(() => {
       markersRef.current[p.id] = marker;
     });
 
-    map.addLayer(clusterRef.current);
+   if (clusterRef.current) map.addLayer(clusterRef.current);
   }, [stations, activeMetric]);
 
   // ── fly to / deselect station ──

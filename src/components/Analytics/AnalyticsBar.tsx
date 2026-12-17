@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip,
   ResponsiveContainer, Cell, ReferenceLine,
-  ScatterChart, Scatter, ZAxis,
 } from "recharts";
 import { useStations } from "../../hooks/useStations";
 import { useStore } from "../../store/useStore";

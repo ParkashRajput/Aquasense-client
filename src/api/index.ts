@@ -4,7 +4,7 @@ import type {
   MetricStats, MetricStandard, DistrictStats, MetricKey,
 } from "../types";
 
-const BASE = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
+const BASE = import.meta.env.VITE_API_URL || "https://aquasense-server-haryana.onrender.com/api";
 
 export const api = {
 

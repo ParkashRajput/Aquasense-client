@@ -4,18 +4,13 @@ import { useAnimatedCounter } from "../../hooks/useAnimatedCounter";
 import { useMetricStats } from "../../hooks/useMetrics";
 import { METRIC_COLORS } from "../../utils/metricColors";
 import { api } from "../../api";
-import type { MetricKey } from "../../types";
+
 import styles from "./Sidebar.module.css";
 
 interface SidebarProps {
   onClose?: () => void;
 }
 
-const RISK_COLOR: Record<string, string> = {
-  Safe:    "var(--safe)",
-  Warning: "#fbbf24",
-  Danger:  "var(--acidic)",
-};
 
 export default function Sidebar({ onClose }: SidebarProps) {
   const {
@@ -27,7 +22,7 @@ export default function Sidebar({ onClose }: SidebarProps) {
     setSelectedStation,
   } = useStore();
 
-  const { data: stations, loading } = useStations();
+  const { data: stations } = useStations();
   const { stats: metricStats }      = useMetricStats();
   const features                    = stations?.features ?? [];
   const cfg                         = METRIC_COLORS[activeMetric];
@@ -206,7 +201,7 @@ export default function Sidebar({ onClose }: SidebarProps) {
           <button
             className={styles.clearBtn}
             onClick={() => {setSelectedDistrict(null),
-              selectedStation(null);            
+              setSelectedStation(null);            
             }}
           >
             ✕ Clear filter
@@ -238,8 +233,10 @@ export default function Sidebar({ onClose }: SidebarProps) {
           <option value="">— All Stations —</option>
           {[...features]
             .sort((a, b) =>
-              (a.properties?.location ?? "").localeCompare(b.properties?.location ?? "")
-            )
+  String((a.properties as any)?.location ?? "").localeCompare(
+    String((b.properties as any)?.location ?? "")
+  )
+)
             .map(f => {
               const p   = f.properties as any;
               const val = p[activeMetric];

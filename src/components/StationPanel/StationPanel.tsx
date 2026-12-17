@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useStore } from "../../store/useStore";
 import { useStations } from "../../hooks/useStations";
-import { METRIC_COLORS, METRIC_GROUPS, ALL_METRIC_KEYS } from "../../utils/metricColors";
+import { METRIC_COLORS, METRIC_GROUPS } from "../../utils/metricColors";
 import type { MetricKey } from "../../types";
 import styles from "./StationPanel.module.css";
 
